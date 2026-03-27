@@ -1,7 +1,11 @@
+import './loadEnv.js';
 import mongoose from 'mongoose';
 
-const mongoURL =
-  'mongodb+srv://parthiv15:Parthiv%402004@cluster0.az2ix8g.mongodb.net/';
+const mongoURL = process.env.MONGODB_URL;
+
+if (!mongoURL) {
+  throw new Error('MONGODB_URL is not defined in the environment');
+}
 
 mongoose.connect(mongoURL, { dbName: 'restaurant' });
 
